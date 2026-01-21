@@ -65,7 +65,7 @@
             (user-deposit (map-get? deposits { user: tx-sender }))
             (deposited-stx (default-to u0 (get amount user-deposit)))
         )
-        (asserts! (is-eq deposited-stx u0) ERR_MUST_WITHDRAW_BEFORE_NEW_DEPOSIT)
+        (asserts! (is-eq deposited-stx u0) ERR_MUST_WITHDRAW_BEFORE_NEW_DEPOSIT) (err u103))
         (unwrap-panic (accrue-interest))
         (try! (stx-transfer? amount tx-sender (as-contract tx-sender)))
         (map-set deposits { user: tx-sender } {
